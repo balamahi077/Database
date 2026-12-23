@@ -77,24 +77,47 @@ ORDER BY StudentCount DESC
 -- Q9. [Complex] Show the number of students in EVERY department (DeptCode and StudentCount), including departments
 --     that have no students, which must show 0. Why must you use COUNT(s.StudentId) and not COUNT(*)?
 --     Tables: Departments, Students
+SELECT D.DeptCode AS DeptCode,COUNT(S.STUDENTID) AS StudentCount FROM DEPARTMENTS D
+LEFT JOIN STUDENTS S
+ON D.DeptId = S.DeptId
+GROUP BY DeptCode
 
 
 -- Q10. [Complex] For every department, list its Active students (DeptCode, FirstName). Departments with no Active
 --      students must still appear. First put Status = 'Active' in the WHERE clause, then move it into the
 --      ON clause. Which version is correct, and why does the other one lose departments?
 --      Tables: Departments, Students
+SELECT D.DeptCode AS DeptCode, S.FirstName FROM DEPARTMENTS D
+LEFT JOIN STUDENTS S
+ON S.DeptId = D.DeptId AND S.STATUS = 'ACTIVE'
+
+SELECT * FROM DEPARTMENTS D
+LEFT JOIN STUDENTS S 
+ON D.DeptId = S.DeptId
+WHERE S.Status = 'ACTIVE'
 
 
 -- Q11. [Complex] Show all teachers and all departments in one result: teacher FirstName and DeptCode.
 --      Include teachers who have no department AND departments that have no teacher .
 --      Which rows have NULLs, and why?
 --      Tables: Departments, Teachers
-
+SELECT FIRSTNAME , DeptCode FROM TEACHERS T
+FULL JOIN DEPARTMENTS D
+ON T.DeptId = D.DeptId
 
 -- Q12. [Complex] The sports committee is planning an inter-department cricket league where every department plays
 --      every other department exactly once. List all the matches as Team1 and Team2 (DeptCode).
 --      How many matches are there? (Hint: CROSS JOIN the Departments table with itself.)
 --      Table: Departments
+SELECT * FROM DEPARTMENTS;
+
+SELECT
+	D1.DeptCode AS TEAM1,
+	D2.DeptCode AS TEAM2
+FROM DEPARTMENTS D1
+CROSS JOIN DEPARTMENTS D2
+WHERE D1.DeptId < D2.DeptId
+ORDER BY D1.DeptCode
 
 
 
